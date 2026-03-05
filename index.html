@@ -661,9 +661,13 @@
 
                         cell.addEventListener('mouseenter', function() {
                             const day = parseInt(this.dataset.day);
-                            const status = savedData[day] ? '\u2705 \u5df2\u5b58' : '\u23f3 \u672a\u5b58';
-                            tooltip.querySelector('.tip-day').textContent = '\u7b2c ' + day + ' \u5929';
-                            tooltip.querySelector('.tip-amount').textContent = ' | ' + day + ' \u5143 ' + status;
+                            const status = savedData[day] ? ' \u2705 \u5df2\u5b58' : ' \u23f3 \u672a\u5b58';
+                            const startDate = new Date(2026, 0, 1);
+                            const date = new Date(startDate.getTime() + (day - 1) * 86400000);
+                            const m = date.getMonth() + 1;
+                            const d = date.getDate();
+                            tooltip.querySelector('.tip-day').textContent = m + '\u6708' + d + '\u65e5';
+                            tooltip.querySelector('.tip-amount').textContent = ' | ' + day + '\u5143' + status;
                             tooltip.classList.add('visible');
                         });
 
